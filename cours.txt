@@ -1,0 +1,33 @@
+COURS : Les Transformers
+
+1. Avant les Transformers
+Les RNN, LSTM et GRU lisaient un texte mot par mot. Ils étaient lents à entraîner,
+car les calculs ne pouvaient pas être parallélisés sur toute la séquence, et ils
+avaient du mal à retenir le début d'une longue phrase.
+
+2. Naissance
+En 2017, des chercheurs, principalement chez Google, publient l'article
+"Attention Is All You Need", qui présente le Transformer.
+
+3. La self-attention
+Chaque mot regarde les autres mots de la phrase pour comprendre son contexte.
+Chaque mot produit trois vecteurs : Query (ce qu'il cherche), Key (ce qui permet
+de juger sa pertinence) et Value (l'information qu'il transmet).
+Formule : Attention(Q, K, V) = softmax(Q K^T / racine(dk)) V
+La division par racine(dk) évite des scores trop grands.
+
+4. Multi-Head Attention
+Plusieurs attentions sont calculées en parallèle (8 têtes dans l'article original).
+Chaque tête peut apprendre un type de relation différent.
+
+5. Positional Encoding
+L'attention seule ignore l'ordre des mots. On ajoute donc à chaque mot une
+information sur sa position.
+
+6. Encodeur et décodeur
+L'encodeur lit la phrase d'entrée. Le décodeur génère la sortie mot par mot.
+Le décodeur utilise une attention masquée : il ne voit pas les mots suivants.
+
+7. Modèles célèbres
+BERT utilise seulement l'encodeur et sert surtout à comprendre un texte.
+GPT utilise seulement le décodeur et sert surtout à générer du texte.
